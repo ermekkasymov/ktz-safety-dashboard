@@ -144,6 +144,21 @@ function updatePeriodBadge(){
   badge.textContent = PERIOD_LABELS[select.value];
 }
 
+function initMobileMenu(){
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  const toggle = document.getElementById("menuToggle");
+
+  function openMenu(){ sidebar.classList.add("open"); overlay.classList.add("open"); }
+  function closeMenu(){ sidebar.classList.remove("open"); overlay.classList.remove("open"); }
+
+  toggle.addEventListener("click", () => {
+    sidebar.classList.contains("open") ? closeMenu() : openMenu();
+  });
+  overlay.addEventListener("click", closeMenu);
+  sidebar.querySelectorAll(".nav-item").forEach(item => item.addEventListener("click", closeMenu));
+}
+
 function initEvents(){
   document.getElementById("periodSelect").addEventListener("change", updatePeriodBadge);
   document.getElementById("refreshBtn").addEventListener("click", () => {
@@ -170,4 +185,5 @@ document.addEventListener("DOMContentLoaded", () => {
   updatePeriodBadge();
   document.getElementById("updatedTime").textContent = nowString();
   initEvents();
+  initMobileMenu();
 });

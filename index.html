@@ -9,7 +9,9 @@
 </head>
 <body>
 
-<aside class="sidebar">
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
   <div class="logo">
     <span class="logo-icon">🚆</span>
     <div class="logo-text">
@@ -51,8 +53,11 @@
 <main class="main">
   <header class="topbar">
     <div class="topbar-left">
-      <h1>Дашборд безопасности движения</h1>
-      <p>АО НК Қазақстан темір жолы — Служба безопасности</p>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+      <div>
+        <h1>Дашборд безопасности движения</h1>
+        <p>АО НК Қазақстан темір жолы — Служба безопасности</p>
+      </div>
     </div>
     <div class="topbar-right">
       <span class="period-badge" id="periodBadge">Янв–Июн 2026</span>
