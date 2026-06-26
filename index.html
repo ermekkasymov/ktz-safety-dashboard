@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дашборд безопасности движения КТЖ</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-icon">🚆</span>
+    <div class="logo-text">
+      <strong>КТЖ</strong>
+      <span>Безопасность движения</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-group">
+      <div class="nav-title">Мониторинг</div>
+      <a href="#" class="nav-item active" data-page="dashboard">Главный дашборд</a>
+      <a href="incidents.html" class="nav-item" data-page="incidents">Журнал инцидентов</a>
+      <a href="#" class="nav-item" data-page="history">История событий</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Анализ</div>
+      <a href="#" class="nav-item" data-page="risk">Динамика рисков</a>
+      <a href="#" class="nav-item" data-page="map">Карта участков</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Меры</div>
+      <a href="#" class="nav-item" data-page="plan">План мероприятий</a>
+      <a href="#" class="nav-item" data-page="reports">Отчёты</a>
+    </div>
+  </nav>
+
+  <div class="period-select">
+    <label for="periodSelect">Период</label>
+    <select id="periodSelect">
+      <option value="h1-2026" selected>Полугодие: Янв–Июн 2026</option>
+      <option value="q1-2026">I квартал 2026</option>
+      <option value="q2-2026">II квартал 2026</option>
+      <option value="y-2025">Весь 2025 год</option>
+    </select>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Дашборд безопасности движения</h1>
+      <p>АО НК Қазақстан темір жолы — Служба безопасности</p>
+    </div>
+    <div class="topbar-right">
+      <span class="period-badge" id="periodBadge">Янв–Июн 2026</span>
+      <div class="updated">
+        <span>Обновлено: <strong id="updatedTime">26.06.2026 10:00</strong></span>
+      </div>
+      <button class="btn-refresh" id="refreshBtn">⟳ Обновить</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card kpi-red">
+      <div class="kpi-top"><span class="kpi-icon">⚠️</span></div>
+      <div class="kpi-label">Происшествий всего</div>
+      <div class="kpi-value" id="kpiTotal">42</div>
+      <div class="kpi-delta up">▲ 8% к прошлому периоду</div>
+      <div class="kpi-note">Крушения: 3 · Аварии: 39</div>
+    </div>
+
+    <div class="kpi-card kpi-red">
+      <div class="kpi-top"><span class="kpi-icon">🚨</span></div>
+      <div class="kpi-label">Погибших / Пострадавших</div>
+      <div class="kpi-value">15 / 19</div>
+      <div class="kpi-delta up">▲ 5% к прошлому периоду</div>
+      <div class="kpi-note">Из них работников КТЖ: 2</div>
+    </div>
+
+    <div class="kpi-card kpi-amber">
+      <div class="kpi-top"><span class="kpi-icon">🚧</span></div>
+      <div class="kpi-label">ДТП на переездах</div>
+      <div class="kpi-value">16</div>
+      <div class="kpi-delta down">▼ 3% к прошлому периоду</div>
+      <div class="kpi-note">С пострадавшими: 9</div>
+    </div>
+
+    <div class="kpi-card kpi-green">
+      <div class="kpi-top"><span class="kpi-icon">🛑</span></div>
+      <div class="kpi-label">Предотвращено аварий</div>
+      <div class="kpi-value">27</div>
+      <div class="kpi-delta down">▼ экстренное торможение</div>
+      <div class="kpi-note">Случаи экстренного торможения машинистами</div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card chart-card">
+      <div class="card-header">
+        <h3>Динамика происшествий</h3>
+        <span class="card-subtitle">Янв–Июн 2026 vs 2025</span>
+      </div>
+      <canvas id="dynamicsChart" aria-label="График динамики происшествий по месяцам" role="img"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Аварийность по регионам</h3>
+      </div>
+      <div class="region-list" id="regionList"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h3>Причины происшествий</h3>
+      </div>
+      <div class="reasons-list" id="reasonsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Виды происшествий</h3>
+      </div>
+      <div class="donut-wrap">
+        <canvas id="typesChart" aria-label="Диаграмма видов происшествий" role="img"></canvas>
+        <div class="donut-legend" id="typesLegend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h3>Журнал происшествий</h3>
+    </div>
+    <div class="table-wrap">
+      <table class="incidents-table">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Участок / Станция</th>
+            <th>Регион</th>
+            <th>Тип</th>
+            <th>Погибших</th>
+            <th>Пострадавших</th>
+            <th>Причина</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody id="incidentsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h3>Меры по повышению безопасности</h3>
+    </div>
+    <div class="measures-grid">
+      <div class="measures-col">
+        <h4>Инфраструктура</h4>
+        <div class="measure">
+          <div class="measure-top"><span>Установка защитных барьеров (73,6 км)</span><span>34%</span></div>
+          <div class="progress"><div class="progress-fill blue" style="width:34%"></div></div>
+        </div>
+        <div class="measure">
+          <div class="measure-top"><span>Ремонт пешеходных мостов (41 ед.)</span><span>100%</span></div>
+          <div class="progress"><div class="progress-fill green" style="width:100%"></div></div>
+        </div>
+        <div class="measure">
+          <div class="measure-top"><span>Ремонт переездов (247 ед.)</span><span>100%</span></div>
+          <div class="progress"><div class="progress-fill green" style="width:100%"></div></div>
+        </div>
+        <div class="measure">
+          <div class="measure-top"><span>Ремонт пешеходных переходов (128 ед.)</span><span>100%</span></div>
+          <div class="progress"><div class="progress-fill green" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="measures-col">
+        <h4>Технологии и обучение</h4>
+        <div class="measure">
+          <div class="measure-top"><span>Внедрение видеонаблюдения на переездах</span><span>62%</span></div>
+          <div class="progress"><div class="progress-fill amber" style="width:62%"></div></div>
+        </div>
+        <div class="measure">
+          <div class="measure-top"><span>Профилактические рейды (план 600)</span><span>83%</span></div>
+          <div class="progress"><div class="progress-fill green" style="width:83%"></div></div>
+        </div>
+        <div class="measure">
+          <div class="measure-top"><span>Инструктаж водителей (план 150 тыс.)</span><span>100%</span></div>
+          <div class="progress"><div class="progress-fill green" style="width:100%"></div></div>
+        </div>
+        <div class="measure">
+          <div class="measure-top"><span>Обучение персонала по безопасности</span><span>45%</span></div>
+          <div class="progress"><div class="progress-fill blue" style="width:45%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

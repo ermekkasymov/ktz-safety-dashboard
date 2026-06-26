@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Журнал инцидентов — Дашборд безопасности КТЖ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-icon">🚆</span>
+    <div class="logo-text">
+      <strong>КТЖ</strong>
+      <span>Безопасность движения</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-group">
+      <div class="nav-title">Мониторинг</div>
+      <a href="index.html" class="nav-item" data-page="dashboard">Главный дашборд</a>
+      <a href="incidents.html" class="nav-item active" data-page="incidents">Журнал инцидентов</a>
+      <a href="#" class="nav-item" data-page="history">История событий</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Анализ</div>
+      <a href="#" class="nav-item" data-page="risk">Динамика рисков</a>
+      <a href="#" class="nav-item" data-page="map">Карта участков</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Меры</div>
+      <a href="#" class="nav-item" data-page="plan">План мероприятий</a>
+      <a href="#" class="nav-item" data-page="reports">Отчёты</a>
+    </div>
+  </nav>
+
+  <div class="period-select">
+    <label for="periodSelect">Период</label>
+    <select id="periodSelect">
+      <option value="h1-2026" selected>Полугодие: Янв–Июн 2026</option>
+      <option value="q1-2026">I квартал 2026</option>
+      <option value="q2-2026">II квартал 2026</option>
+      <option value="y-2025">Весь 2025 год</option>
+    </select>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Журнал инцидентов</h1>
+      <p>АО НК Қазақстан темір жолы — Служба безопасности</p>
+    </div>
+    <div class="topbar-right">
+      <span class="period-badge" id="periodBadge">Янв–Июн 2026</span>
+      <div class="updated">
+        <span>Обновлено: <strong id="updatedTime">26.06.2026 10:00</strong></span>
+      </div>
+      <button class="btn-refresh" id="refreshBtn">⟳ Обновить</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-header">
+      <h3>Фильтры</h3>
+      <span class="card-subtitle" id="resultCount"></span>
+    </div>
+
+    <div class="filters-bar">
+      <input type="text" id="searchInput" placeholder="Поиск по участку, причине..." class="filter-input">
+
+      <select id="regionFilter" class="filter-select">
+        <option value="">Все регионы</option>
+      </select>
+
+      <select id="typeFilter" class="filter-select">
+        <option value="">Все типы</option>
+      </select>
+
+      <select id="statusFilter" class="filter-select">
+        <option value="">Все статусы</option>
+        <option value="Завершено">Завершено</option>
+        <option value="Расследование">Расследование</option>
+      </select>
+
+      <button id="resetFilters" class="btn-reset">Сбросить</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="table-wrap table-wrap-full">
+      <table class="incidents-table">
+        <thead>
+          <tr>
+            <th data-sort="date">Дата ▾</th>
+            <th>Участок / Станция</th>
+            <th data-sort="region">Регион</th>
+            <th>Тип</th>
+            <th>Погибших</th>
+            <th>Пострадавших</th>
+            <th>Причина</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody id="incidentsBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="incidents.js"></script>
+</body>
+</html>
